@@ -1,0 +1,126 @@
+{
+    "layer": "top",
+    "position": "bottom",
+    "height": 30,
+    "spacing": 0,
+
+    "margin-top": 0,
+    "margin-bottom": 10,
+    "margin-left": 380,
+    "margin-right": 380,
+
+    "output": ["DP-3"],
+
+    "modules-left": [
+        "custom/logo",
+        "ext/workspaces",
+        "custom/prog-mode",
+        "custom/prog-title"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "custom/kblayout",
+        "battery",
+        "pulseaudio",
+        "network",
+        "custom/power",
+        "tray"
+    ],
+
+    "custom/logo": {
+        "format": "\uf32e",
+        "tooltip": false,
+        "on-click": "rofi -show drun -theme ~/.config/rofi/arthur.rasi -show-icons"
+    },
+
+    "ext/workspaces": {
+        "format": "{name}",
+        "sort-by-id": true,
+        "ignore-hidden": false,
+        "on-click": "activate",
+        "on-scroll-up": "progressivectl set-tag next",
+        "on-scroll-down": "progressivectl set-tag prev",
+        "tooltip": false
+    },
+
+    "custom/prog-mode": {
+        "exec": "progressivectl watch-mode get-mode",
+        "format": "[ {} ]",
+        "restart-interval": 2,
+        "on-click": "progressivectl mode toggle",
+        "tooltip": false
+    },
+
+    "custom/prog-title": {
+        "exec": "progressivectl watch-focus get-title",
+        "format": "{}",
+        "escape": true,
+        "max-length": 30,
+        "restart-interval": 2,
+        "tooltip": false
+    },
+
+    "clock": {
+        "format": "{:%A %H:%M}",
+        "interval": 30,
+        "tooltip": false
+    },
+
+    "custom/kblayout": {
+        "exec": "progressivectl watch-kblayout get-name",
+        "restart-interval": 2,
+        "format": "{}",
+        "on-click": "progressivectl kblayout",
+        "tooltip": false
+    },
+
+    "battery": {
+        "states": {
+            "good": 80,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-charging": "{capacity}% \uf0e7",
+        "format-plugged": "{capacity}% \uf1e6",
+        "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+        "tooltip-format": "{timeTo} ({capacity}%)"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-muted": "\uf026",
+        "format-icons": {
+            "default": ["\uf027", "\uf028"],
+            "headphone": "\uefcf",
+            "headset": "\uf025"
+        },
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-scroll-up": "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+        "tooltip": false
+    },
+
+    "network": {
+        "format-wifi": "\uf1eb",
+        "format-ethernet": "\uf0ac",
+        "format-disconnected": "\uf1eb",
+        "tooltip-format": "{ifname} · {ipaddr}\n{essid} · {signalStrength}%",
+        "on-click": "~/.local/bin/wifi-toggle.sh",
+        "on-click-right": "foot -e nmtui"
+    },
+
+    "custom/power": {
+        "format": "\uf011",
+        "on-click": "~/.local/bin/powermenu.sh",
+        "tooltip": false
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    }
+}
